@@ -100,7 +100,7 @@ python2.7 configure
 make install
 ```
 
-**3. sacloudコマンドラインプログラムのインストール**
+**4. sacloudコマンドラインプログラムのインストール**
 ```bash
 npm install -g sacloud
 ```
