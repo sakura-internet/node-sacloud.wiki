@@ -1,10 +1,33 @@
 ## CLI
 
 * [Debian squeeze](#debian-squeeze)
+* [Ubuntu 12.04](#ubuntu-1204)
 * [CentOS 6.4](#centos-64)
 * [CentOS 5.9](#centos-59)
 
 ### <a name="debian-squeeze"></a> Debian squeeze
+
+_ユーザーとしてログイン_
+
+**1. 必要な追加パッケージ**
+```bash
+sudo apt-get install curl git-core
+```
+
+**2. Node.js をインストール**
+
+_Naveを使ったインストールの例:_
+```bash
+git clone git://github.com/isaacs/nave.git ~/.nave
+sudo ~/.nave/nave.sh usemain stable
+```
+
+**3. sacloud コマンドラインプログラムのインストール**
+```bash
+sudo npm install -g sacloud
+```
+
+### <a name="ubuntu-1204"></a> Ubuntu 12.04
 
 _ユーザーとしてログイン_
 
@@ -52,7 +75,7 @@ _rootとしてログイン_
 yum install git
 ```
 
-**2. Python 2.7 をインストール
+**2. Python 2.7 をインストール**
 ```bash
 wget http://www.python.org/ftp/python/2.7.3/Python-2.7.3.tgz
 tar xvzf Python-2.7.3.tgz
