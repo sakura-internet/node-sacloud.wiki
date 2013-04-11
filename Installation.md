@@ -1,5 +1,9 @@
 ## CLI
 
+* [Debian squeeze](#debian-squeeze)
+* [CentOS 6.4](#centos-64)
+* [CentOS 5.9](#centos-59)
+
 ### Debian squeeze
 
 _ユーザーとしてログイン_
