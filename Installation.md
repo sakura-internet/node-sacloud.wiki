@@ -2,7 +2,7 @@
 
 ### Debian squeeze
 
-**1. 必要なパッケージ**
+**1. 必要な追加パッケージ**
 ```bash
 sudo apt-get install curl git-core
 ```
@@ -20,9 +20,24 @@ sudo ~/.nave/nave.sh usemain stable
 sudo npm install -g sacloud
 ```
 
+### CentOS 6.4
+
+**1. Node.js をインストール**
+
+_Naveを使ったインストールの例:_
+```bash
+git clone git://github.com/isaacs/nave.git ~/.nave
+~/.nave/nave.sh usemain stable
+```
+
+**2. sacloud コマンドラインプログラムのインストール**
+```bash
+npm install -g sacloud
+```
+
 ### CentOS 5.9
 
-**1. 必要なパッケージ**
+**1. 必要な追加パッケージ**
 ```bash
 yum install git
 ```
