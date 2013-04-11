@@ -102,7 +102,7 @@ make install
 
 **3. sacloudコマンドラインプログラムのインストール**
 ```bash
-sudo npm install -g sacloud
+npm install -g sacloud
 ```
 
 ***
