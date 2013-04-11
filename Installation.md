@@ -33,7 +33,7 @@ _ユーザーとしてログイン_
 
 **1. 必要な追加パッケージ**
 ```bash
-sudo apt-get install curl git-core
+sudo apt-get install git-core
 ```
 
 **2. Node.js をインストール**
