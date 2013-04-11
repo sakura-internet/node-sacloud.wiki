@@ -94,7 +94,7 @@ ln -s /usr/local/python2.7.3/bin/python /usr/local/bin/python2.7
 
 **3. Node.js をインストール**
 ```bash
-http://nodejs.org/dist/node-latest.tar.gz
+wget http://nodejs.org/dist/node-latest.tar.gz
 tar xzvf node-latest.tar.gz && cd `ls -rd node-v*`
 python2.7 configure
 make install
