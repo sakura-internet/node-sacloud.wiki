@@ -117,6 +117,7 @@ npm install -g sacloud
 
 1. http://nodejs.org/download/ ページにある **Windows Installer** からダウンロード
 2. 画面の指示に従ってインストール
+3. PATHの設定画面が表示されたら 「Use Git Bash only」 **以外** を選択して次へ
 
 **3. sacloudコマンドラインプログラムのインストール**
 
