@@ -143,7 +143,7 @@ npm install -g sacloud
 
 _ターミナルで_
 ```bash
-npm install -g sacloud
+sudo npm install -g sacloud
 ```
 
 ***
