@@ -4,7 +4,7 @@
 
 **1. 必要なパッケージ**
 ```
-sudo apt-get install curl git-core# libssl-dev
+sudo apt-get install curl git-core
 ```
 
 **2. Node.js 実行環境を準備**
