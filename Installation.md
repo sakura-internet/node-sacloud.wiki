@@ -7,7 +7,7 @@
 sudo apt-get install curl git-core
 ```
 
-**2. Node.js 実行環境を準備**
+**2. Node.js をインストール**
 
 _Naveを使ったインストールの例:_
 ```bash
@@ -15,7 +15,7 @@ git clone git://github.com/isaacs/nave.git ~/.nave
 sudo ~/.nave/nave.sh usemain stable
 ```
 
-**3. sacloudコマンドラインプログラムのインストール**
+**3. sacloud コマンドラインプログラムのインストール**
 ```bash
 sudo npm install -g sacloud
 ```
@@ -27,12 +27,23 @@ sudo npm install -g sacloud
 yum install git
 ```
 
-**2. Node.js 実行環境を準備**
-
-_Naveを使ったインストールの例:_
+**2. Python 2.7 をインストール
 ```bash
-git clone git://github.com/isaacs/nave.git ~/.nave
-sudo ~/.nave/nave.sh usemain stable
+wget http://www.python.org/ftp/python/2.7.3/Python-2.7.3.tgz
+tar xvzf Python-2.7.3.tgz
+cd Python-2.7.3
+./configure --enable-shared --prefix=/usr/local/python2.7.3
+make && make install
+ln -s /usr/local/python2.7.3/lib/libpython2.7.so.1.0 /lib64/
+ln -s /usr/local/python2.7.3/bin/python /usr/local/bin/python2.7
+```
+
+**3. Node.js をインストール**
+```bash
+http://nodejs.org/dist/node-latest.tar.gz
+tar xzvf node-latest.tar.gz && cd `ls -rd node-v*`
+python2.7 configure
+make install
 ```
 
 **3. sacloudコマンドラインプログラムのインストール**
