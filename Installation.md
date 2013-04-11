@@ -14,7 +14,7 @@ git clone git://github.com/isaacs/nave.git ~/.nave
 sudo ~/.nave/nave.sh usemain stable
 ```
 
-**3. sacloudコマンドラインプログラムのインストール
+**3. sacloudコマンドラインプログラムのインストール**
 ```
 sudo npm install -g sacloud
 ```
