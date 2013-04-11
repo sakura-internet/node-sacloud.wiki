@@ -1,1 +1,2 @@
-Welcome to the node-sacloud wiki!
+* [[Installation]]
+* [[Configuration]]
