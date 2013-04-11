@@ -10,6 +10,7 @@ npm install sacloud
 * [Ubuntu 12.04](#ubuntu-1204)
 * [CentOS 6.4](#centos-64)
 * [CentOS 5.9](#centos-59)
+* [Windows](#windows)
 
 ### <a name="debian-squeeze"></a> Debian squeeze
 
@@ -101,6 +102,20 @@ make install
 ```
 
 **4. sacloudコマンドラインプログラムのインストール**
+```bash
+npm install -g sacloud
+```
+
+### <a name="windows"></a> Windows
+
+**1. Node.js をインストール**
+
+1. http://nodejs.org/download/ ページにある **Windows Installer** からダウンロード
+2. 画面の指示に従ってインストール
+
+**2. sacloudコマンドラインプログラムのインストール**
+
+_PowerShellかコマンドプロンプト上で_
 ```bash
 npm install -g sacloud
 ```
