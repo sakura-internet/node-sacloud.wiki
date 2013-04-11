@@ -4,7 +4,7 @@
 * [CentOS 6.4](#centos-64)
 * [CentOS 5.9](#centos-59)
 
-### Debian squeeze
+### <a name="debian-squeeze"></a> Debian squeeze
 
 _ユーザーとしてログイン_
 
@@ -26,7 +26,7 @@ sudo ~/.nave/nave.sh usemain stable
 sudo npm install -g sacloud
 ```
 
-### CentOS 6.4
+### <a name="centos-64"></a> CentOS 6.4
 
 _ユーザーとしてログイン_
 
@@ -43,7 +43,7 @@ sudo ~/.nave/nave.sh usemain stable
 sudo npm install -g sacloud
 ```
 
-### CentOS 5.9
+### <a name="centos-59"></a> CentOS 5.9
 
 _rootとしてログイン_
 
