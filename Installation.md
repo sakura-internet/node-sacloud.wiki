@@ -112,12 +112,12 @@ npm install -g sacloud
 
 1. [ここから](https://code.google.com/p/msysgit/downloads/list?can=3&q=full+installer+official+git&colspec=Filename+Summary+Uploaded+ReleaseDate+Size+DownloadCount) ダウンロード
 2. 画面の指示に従ってインストール
+3. PATHの設定画面が表示されたら 「Use Git Bash only」 **以外** を選択して次へ
 
 **2. Node.js をインストール**
 
 1. http://nodejs.org/download/ ページにある **Windows Installer** からダウンロード
 2. 画面の指示に従ってインストール
-3. PATHの設定画面が表示されたら 「Use Git Bash only」 **以外** を選択して次へ
 
 **3. sacloudコマンドラインプログラムのインストール**
 
