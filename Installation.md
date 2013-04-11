@@ -1,3 +1,9 @@
+## Module
+
+```bash
+npm install sacloud
+```
+
 ## CLI
 
 * [Debian squeeze](#debian-squeeze)
