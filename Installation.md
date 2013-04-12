@@ -6,6 +6,13 @@ npm install sacloud
 
 ## CLI
 
+**Node.js(最新安定版を推奨)の実行環境が既にある場合は次のコマンドでインストールできます(要管理者権限)**
+```bash
+npm install -g sacloud
+```
+
+**Node.jsのインストールから始める場合は下記を参考にしてください**
+
 * [Debian squeeze](#debian-squeeze)
 * [Ubuntu 12.04](#ubuntu-1204)
 * [CentOS 6.4](#centos-64)
@@ -113,7 +120,7 @@ npm install -g sacloud
 
 1. [ここから](https://code.google.com/p/msysgit/downloads/list?can=3&q=full+installer+official+git&colspec=Filename+Summary+Uploaded+ReleaseDate+Size+DownloadCount) ダウンロードして実行
 2. 画面の指示に従ってインストール
-3. PATHの設定画面が表示されたら 「Use Git Bash only」 **以外** を選択して次へ
+3. <u>PATHの設定画面が表示されたら 「Use Git Bash only」 **以外** を選択して次へ</u>
 
 **2. Node.js をインストール**
 
