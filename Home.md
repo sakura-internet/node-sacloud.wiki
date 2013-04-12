@@ -1,5 +1,6 @@
+* [[Getting started Guide]]
+
 * [[Installation]]
 * [[Configuration]]
-* [[Getting started Guide]]
 
 * [[Update]]
