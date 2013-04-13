@@ -3,9 +3,11 @@
 こちらを見てください。<br>
 https://github.com/sakura-internet/node-sacloud/blob/dev/README.md
 
-## サーバの一覧を見る
+## 主なコマンド例
 
-<pre>
+### サーバの一覧を見る
+
+```bash
 % sacloud show server
 GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/server.json?{} -> 200 OK (1/1) ~0.427sec
 +--------------+---------------------+--------+---------------------+
@@ -15,11 +17,11 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/server.json?{} -> 200 OK (1/
 +--------------+---------------------+--------+---------------------+
 | XXXXXXXXXXXX | storage-probe4      | up     | 2012-07-02 11:28:21 |
 +--------------+---------------------+--------+---------------------+
-</pre>
+```
 
-## ディスクの一覧を見る
+### ディスクの一覧を見る
 
-<pre>
+```bash
 % sacloud show disk
 GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk.json?{} -> 200 OK (1/1) ~0.689sec
 +--------------+---------------------+---------------------+
@@ -29,11 +31,11 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk.json?{} -> 200 OK (1/1)
 +--------------+---------------------+---------------------+
 | XXXXXXXXXXXX | storage-probe4      | 2012-07-02 11:28:25 |
 +--------------+---------------------+---------------------+
-</pre>
+```
 
-## アーカイブの一覧を見る
+### アーカイブの一覧を見る
 
-<pre>
+```bash
 % sacloud show archive
 GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/archive.json?{} -> 200 OK (1/1) ~0.409sec
 +--------------+----------------------------------------------+---------------------+
@@ -43,11 +45,11 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/archive.json?{} -> 200 OK (1
 +--------------+----------------------------------------------+---------------------+
 | XXXXXXXXXXXX | CentOS 6.4 64bit (基本セット)                | 2013-03-14 06:03:19 |
 +--------------+----------------------------------------------+---------------------+
-</pre>
+```
 
-## ISOイメージの一覧を見る
+### ISOイメージの一覧を見る
 
-<pre>
+```bash
 % sacloud show cdrom
 GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/cdrom.json?{} -> 200 OK (1/1) ~0.246sec
 +--------------+------------------------------------------------------+---------------------+
@@ -57,11 +59,11 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/cdrom.json?{} -> 200 OK (1/1
 +--------------+------------------------------------------------------+---------------------+
 | XXXXXXXXXXXX | CentOS 5.9 64bit                                     | 2013-01-17 09:19:54 |
 +--------------+------------------------------------------------------+---------------------+
-</pre>
+```
 
-## スイッチの一覧を見る
+### スイッチの一覧を見る
 
-<pre>
+```bash
 % sacloud show switch
 GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/switch.json?{} -> 200 OK (1/1) ~0.293sec
 +--------------+------------------+---------------------+
@@ -75,22 +77,22 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/switch.json?{} -> 200 OK (1/
 +--------------+------------------+---------------------+
 | XXXXXXXXXXXX | michonet-private | 2013-03-29 17:18:23 |
 +--------------+------------------+---------------------+
-</pre>
+```
 
-## サーバを起動する
+### サーバを起動する
 
-<pre>
+```bash
 % sacloud start server XXXXXXXXXXXX
-</pre>
+```
 
-## サーバを停止する
+### サーバを停止する
 
-<pre>
+```bash
 % sacloud stop server XXXXXXXXXXXX
-</pre>
+```
 
-## サーバを作る
+### サーバを作る
 
-<pre>
+```bash
 TBD
-</pre>
+```
