@@ -19,6 +19,7 @@ npm install -g sacloud
 * [CentOS 5.9](#centos-59)
 * [Windows](#windows)
 * [Mac](#mac)
+* [FreeBSD 9.1](#freebsd)
 
 ### <a name="debian-squeeze"></a> Debian squeeze
 
@@ -153,5 +154,19 @@ _ターミナルで_
 sudo npm install -g sacloud
 ```
 
+### <a name="freebsd"></a> FreeBSD 9.1
+
+**1. Node.js をインストール**
+
+```cd /usr/ports/www/npm
+make install clean
+rehash
+```
+
+**2. sacloudコマンドをインストール**
+```npm install sacloud
+```
+
 ***
 [[Configuration]] へ進む
+
