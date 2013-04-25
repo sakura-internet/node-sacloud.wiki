@@ -360,18 +360,13 @@ TBD
 ### <a name="insert-cdrom"></a> ISOイメージを挿入する
 
 ```bash
-# sacloud insert cdrom 112500148507 to server 112500180749
-PUT https://secure.sakura.ad.jp/cloud/api/cloud/1.0/server/112500180749/cdrom.json -> 200 OK (1/1) ~0.703sec
-{ success: true,
-  cdrom: [Object],
-  cdromStorage: [Object],
-  is_ok: true }
+% sacloud insert cdrom ISOイメージのID to server サーバID
 ```
 
 ### <a name="insert-cdrom"></a> ISOイメージを排出する
 
 ```bash
-# sacloud eject cdrom from server サーバID
+% sacloud eject cdrom from server サーバID
 ```
 
 
