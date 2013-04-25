@@ -33,7 +33,9 @@
 
 [スイッチ関連コマンド](#switch)
 * [スイッチを作る](#create-switch)
+* [スイッチを削除する] (#delete-switch)
 * [ルータ＋スイッチを作る](#create-internet)
+* [ルータ＋スイッチを削除する](#xx)
 
 [TIPS](#tips)
 * [コマンドの途中でタブキーを押すと補完できます](#tips-tab)
