@@ -197,20 +197,19 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/switch.json?{} -> 200 OK (1/
 
 ### <a name="connect-interface"></a> ネットワークインターフェイスを接続する
 
-共有セグメントに接続する場合は、以下のようにします。
-
+* 共有セグメントに接続する場合は、以下のようにします。
 ```bash
 % sacloud connect interface ネットワークインターフェイスのID to switch shared
 ```
 
-スイッチやルータ＋スイッチに接続する場合は、以下のようにします。
+* スイッチやルータ＋スイッチに接続する場合は、以下のようにします。
 ```bash
 % sacloud connect interface ネットワークインターフェイスのID to switch スイッチのID
 ```
 
 ### <a name="create-disk"></a> ディスクを作る
 
-アーカイブからディスクを作成する場合は、以下のようにします。
+* アーカイブからディスクを作成する場合
 ```bash
 % sacloud copy archive アーカイブのID to disk
 
@@ -235,7 +234,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 ※ progressが100%になるまで待ちます。
 ```
 
-空ディスクを作る場合は、以下のようにします。
+* 空ディスクを作る場合
 ```bash
 % sacloud create disk zone 31001 plan 4 size 100 type virtio name test-disk2
 ```
@@ -248,14 +247,18 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 
 ### <a name="modify-disk"></a> ディスクにホスト名とパスワードを書き込む
 
-共有セグメントに接続している場合(IPアドレスは自動的に設定されます)
+* 共有セグメントに接続している場合
 ```bash
 % sacloud modify disk ディスクのID password パスワード hostname test-server
+
+※ IPアドレスは自動的に設定されます
 ```
 
-スイッチ(もしくはルータ＋スイッチ)に接続している場合(IPアドレスの指定が必要です)
+* スイッチ(もしくはルータ＋スイッチ)に接続している場合
 ```bash
 % sacloud modify disk ディスクのID password パスワード hostname test-server ipaddress 192.168.100.100 prefix 24 gateway 192.168.100.254
+
+※ IPアドレスの指定が必要です
 ```
 
 
