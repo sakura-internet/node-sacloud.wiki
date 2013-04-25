@@ -27,6 +27,10 @@
 * [ルータ＋スイッチを作る](#create-internet)
 
 [TIPS](#tips)
+* [コマンドの途中でタブキーを押すと補完できます](#tips-tab)
+* [--csvオプションをつけるとCSV形式で出力します](#tips-csv)
+* [--tsvオプションをつけるとTSV形式で出力します](#tips-tsv)
+* [--jsonオプションをつけるとJSON形式で出力します](#tips-json)
 
 ## <a name="install"></a>インストール＆初期設定
 
@@ -348,7 +352,7 @@ POST https://secure.sakura.ad.jp/cloud/api/cloud/1.0/internet.json -> 201 Create
 
 ## <a name="tips"></a> TIPS
 
-### コマンドの途中でタブキーを押すと補完できます。
+### <a name="tips-tab"></a> コマンドの途中でタブキーを押すと補完できます
 
 ```bash
 [user@test ~]# sacloud create server zone 31001 plan ←タブ
@@ -358,7 +362,7 @@ POST https://secure.sakura.ad.jp/cloud/api/cloud/1.0/internet.json -> 201 Create
 ・・省略・・
 ```
 
-### --csvオプションをつけるとCSV形式で出力します。
+### <a name="tips-csv"></a> --csvオプションをつけるとCSV形式で出力します
 
 ```bash
 % sacloud show disk --csv
@@ -367,7 +371,7 @@ id,name,created at
 112400318361,storage-probe4,2012-07-02 11:28:25
 ```
 
-### --tsvオプションをつけるとTSV形式で出力します。
+### <a name="tips-tsv"></a> --tsvオプションをつけるとTSV形式で出力します
 
 ```bash
 % sacloud show disk --tsv
@@ -376,7 +380,7 @@ id      name    created at
 112400318361    storage-probe4  2012-07-02 11:28:25
 ```
 
-### --jsonオプションをつけるとJSON形式で出力します。
+### <a name="tips-json"></a> --jsonオプションをつけるとJSON形式で出力します
 
 ```bash
 % sacloud show disk --json
