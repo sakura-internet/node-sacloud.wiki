@@ -1,16 +1,16 @@
 ## 目次
-* [インストール＆初期設定](#install)
+[インストール＆初期設定](#install)
 
-* [表示系コマンド](#show)
-** [サーバの一覧を見る](#show-server)
-** [ディスクの一覧を見る](#show-disk)
-** [ISOイメージの一覧を見る](#show-archive)
-** [ISOイメージの一覧を見る](#show-cdrom)
-** [スイッチの一覧を見る](#show-switch)
+[表示系コマンド](#show)
+* [サーバの一覧を見る](#show-server)
+* [ディスクの一覧を見る](#show-disk)
+* [ISOイメージの一覧を見る](#show-archive)
+* [ISOイメージの一覧を見る](#show-cdrom)
+* [スイッチの一覧を見る](#show-switch)
 
-* [操作系コマンド](#ops)
-** [サーバを起動する](#ops-start-server)
-** [サーバを停止する](#ops-stop-server)
+[操作系コマンド](#ops)
+* [サーバを起動する](#ops-start-server)
+* [サーバを停止する](#ops-stop-server)
 
 ## <a name="install"></a>インストール＆初期設定
 
