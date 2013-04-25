@@ -12,6 +12,8 @@
 * [サーバを起動する](#ops-start-server)
 * [サーバを停止する](#ops-stop-server)
 
+[TIPS](#tips)
+
 ## <a name="install"></a>インストール＆初期設定
 
 ### インストール
@@ -121,3 +123,18 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/switch.json?{} -> 200 OK (1/
 ```bash
 TBD
 ```
+## <a name="tips"></a> TIPS
+
+### コマンドの途中でタブキーを押すと補完できます。
+
+```bash
+[user@test ~]# sacloud create server zone 31001 plan ←タブ
+104:プラン4-HC   110:プラン10-HC  3:プラン3
+105:プラン5-HC   111:プラン11-HC  4:プラン4
+106:プラン6-HC   11:プラン11      5:プラン5
+107:プラン7-HC   12:プラン12      6:プラン6
+108:プラン8-HC   13:プラン13      7:プラン7
+109:プラン9-HC   1:プラン1        8:プラン8
+10:プラン10      2:プラン2        9:プラン9
+```
+
