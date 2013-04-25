@@ -239,6 +239,12 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 % sacloud create disk zone 31001 plan 4 size 100 type virtio name test-disk2
 ```
 
+### <a name="update-disk"></a> ディスクの名前とコネクションを変更する
+
+```bash
+% sacloud update disk ディスクのID name test-disk-micho connection virtio description setsumeibun
+```
+
 ### <a name="attach-disk"></a> ディスクをサーバに接続する
 
 ```bash
