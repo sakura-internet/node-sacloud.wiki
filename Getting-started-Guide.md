@@ -197,12 +197,12 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/switch.json?{} -> 200 OK (1/
 
 ### <a name="connect-interface"></a> ネットワークインターフェイスを接続する
 
-* 共有セグメントに接続する場合は、以下のようにします。
+* 共有セグメントに接続する場合
 ```bash
 % sacloud connect interface ネットワークインターフェイスのID to switch shared
 ```
 
-* スイッチやルータ＋スイッチに接続する場合は、以下のようにします。
+* スイッチやルータ＋スイッチに接続する場合
 ```bash
 % sacloud connect interface ネットワークインターフェイスのID to switch スイッチのID
 ```
