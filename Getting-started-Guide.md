@@ -5,6 +5,7 @@
 * [サーバの一覧を見る](#show-server)
 * [サーバの詳細を見る](#show-server-id)
 * [ディスクの一覧を見る](#show-disk)
+* [ディスクの詳細情報を見る](#show-disk-id)
 * [アーカイブの一覧を見る](#show-archive)
 * [ISOイメージの一覧を見る](#show-cdrom)
 * [スイッチの一覧を見る](#show-switch)
@@ -63,7 +64,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/server.json?{} -> 200 OK (1/
 ### <a name="show-server-id"></a>サーバの詳細を見る
 
 ```bash
-# sacloud show server サーバのID
+% sacloud show server サーバのID
 GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/server/112500180749.json?{} -> 200 OK (1/1) ~0.553sec
 +------------+-------------------------------------------------+
 | id         | 112500180749                                    |
@@ -109,7 +110,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk.json?{} -> 200 OK (1/1)
 ### <a name="show-disk-id"></a>ディスクの詳細情報を見る
 
 ```bash
-# sacloud show disk 112500180766
+% sacloud show disk 112500180766
 GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180766.json?{} -> 200 OK (1/1) ~0.633sec
 +--------------+---------------------+
 | id           | 112500180766        |
