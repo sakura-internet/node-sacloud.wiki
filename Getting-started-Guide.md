@@ -22,6 +22,7 @@
 * [サーバを起動する](#ops-start-server)
 * [サーバを停止する](#ops-stop-server)
 * [ISOイメージを挿入する](#insert-cdrom)
+* [ISOイメージを排出する](#eject-cdrom)
 
 [スイッチ関連コマンド](#switch)
 * [スイッチを作る](#create-switch)
@@ -363,7 +364,7 @@ TBD
 % sacloud insert cdrom ISOイメージのID to server サーバID
 ```
 
-### <a name="insert-cdrom"></a> ISOイメージを排出する
+### <a name="eject-cdrom"></a> ISOイメージを排出する
 
 ```bash
 % sacloud eject cdrom from server サーバID
