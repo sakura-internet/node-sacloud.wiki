@@ -24,6 +24,13 @@
 * [ISOイメージを挿入する](#insert-cdrom)
 * [ISOイメージを排出する](#eject-cdrom)
 
+[サーバの削除手順](#delete-server-tejun)
+* [ネットワークインターフェイスを切断する](#disconnect-interface)
+* [ネットワークインターフェイスを削除する](#delete-interface)
+* [ディスクをサーバから切断する](#detach-disk)
+* [ディスクを削除する](#delete-disk)
+* [サーバを削除する](#delete-server)
+
 [スイッチ関連コマンド](#switch)
 * [スイッチを作る](#create-switch)
 * [ルータ＋スイッチを作る](#create-internet)
@@ -370,16 +377,36 @@ TBD
 % sacloud eject cdrom from server サーバID
 ```
 
+## <a name="delete-server-tejun"></a> サーバの削除手順
+
 ### <a name="disconnect-interface"></a> ネットワークインターフェイスを切断する
 
 ```bash
 % sacloud disconnect interface インターフェイスのID from switch
 ```
 
+### <a name="delete-interface"></a> ネットワークインターフェイスを削除する
+
+```bash
+% sacloud delete interface インターフェイスのID
+```
+
 ### <a name="detach-disk"></a> ディスクをサーバから切断する
 
 ```bash
 % sacloud detach disk ディスクのID from server
+```
+
+### <a name="delete-disk"></a> ディスクを削除する
+
+```bash
+% sacloud delete disk ディスクのID
+```
+
+### <a name="delete-server"></a> サーバを削除する
+
+```bash
+% sacloud delete server サーバのID
 ```
 
 ## <a name="switch"></a> スイッチ関連コマンド
@@ -390,10 +417,22 @@ TBD
 % sacloud create switch zone 31001 name test-switch
 ```
 
+### <a name="delete-switch"></a> スイッチを削除する
+
+```bash
+sacloud delete switch スイッチのID
+```
+
 ### <a name="create-internet"></a> ルータ＋スイッチを作る
 
 ```bash
 % sacloud create internet zone 31001 prefix 27 bandwidth 500 name test-router
+```
+
+### <a name="xx"></a> ルータ＋スイッチを削除する
+
+```bash
+TBD
 ```
 
 ## <a name="tips"></a> TIPS
