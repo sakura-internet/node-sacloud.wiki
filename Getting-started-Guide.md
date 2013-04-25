@@ -370,41 +370,30 @@ TBD
 % sacloud eject cdrom from server サーバID
 ```
 
+### <a name="disconnect-interface"></a> ネットワークインターフェイスを切断する
+
+```bash
+% sacloud disconnect interface インターフェイスのID from switch
+```
+
+### <a name="detach-disk"></a> ディスクをサーバから切断する
+
+```bash
+% sacloud detach disk ディスクのID from server
+```
 
 ## <a name="switch"></a> スイッチ関連コマンド
 
 ### <a name="create-switch"></a> スイッチを作る
 
 ```bash
-# sacloud create switch zone 31001 name test-switch
-POST https://secure.sakura.ad.jp/cloud/api/cloud/1.0/switch.json -> 201 Created (1/1) ~1.468sec
-+------------+---------------------+
-| id         | 112500180770        |
-+------------+---------------------+
-| zone       | 31001:is1a          |
-+------------+---------------------+
-| name       | test-switch         |
-+------------+---------------------+
-| created at | 2013-04-25 14:37:52 |
-+------------+---------------------+
+% sacloud create switch zone 31001 name test-switch
 ```
 
 ### <a name="create-internet"></a> ルータ＋スイッチを作る
 
 ```bash
-# sacloud create internet zone 31001 prefix 27 bandwidth 500 name test-router
-POST https://secure.sakura.ad.jp/cloud/api/cloud/1.0/internet.json -> 201 Created (1/1) ~8.676sec
-+------------+---------------------+
-| id         | 112500180771        |
-+------------+---------------------+
-| zone       | 31001:is1a          |
-+------------+---------------------+
-| name       | test-router         |
-+------------+---------------------+
-| subnet id  | 1667                |
-+------------+---------------------+
-| created at | 2013-04-25 14:39:01 |
-+------------+---------------------+
+% sacloud create internet zone 31001 prefix 27 bandwidth 500 name test-router
 ```
 
 ## <a name="tips"></a> TIPS
@@ -412,7 +401,7 @@ POST https://secure.sakura.ad.jp/cloud/api/cloud/1.0/internet.json -> 201 Create
 ### <a name="tips-tab"></a> コマンドの途中でタブキーを押すと補完できます
 
 ```bash
-[user@test ~]# sacloud create server zone 31001 plan ←タブ
+% sacloud create server zone 31001 plan ←タブ
 104:プラン4-HC   110:プラン10-HC  3:プラン3
 105:プラン5-HC   111:プラン11-HC  4:プラン4
 106:プラン6-HC   11:プラン11      5:プラン5
