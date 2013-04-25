@@ -14,8 +14,15 @@
 
 ## <a name="install"></a>インストール＆初期設定
 
+### インストール
+
 こちらを見てください。<br>
-https://github.com/sakura-internet/node-sacloud/blob/dev/README.md
+https://github.com/sakura-internet/node-sacloud/wiki/Installation
+
+### 設定
+
+こちらを見てください。<br>
+https://github.com/sakura-internet/node-sacloud/wiki/Configuration
 
 ## <a name="show"></a>表示系コマンド
 
