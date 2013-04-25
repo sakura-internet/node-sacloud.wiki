@@ -164,7 +164,8 @@ rehash
 ```
 
 **2. sacloudコマンドをインストール**
-```npm install sacloud
+```
+npm install sacloud
 ```
 
 ***
