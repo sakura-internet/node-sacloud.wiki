@@ -4,7 +4,7 @@
 [表示系コマンド](#show)
 * [サーバの一覧を見る](#show-server)
 * [ディスクの一覧を見る](#show-disk)
-* [ISOイメージの一覧を見る](#show-archive)
+* [アーカイブの一覧を見る](#show-archive)
 * [ISOイメージの一覧を見る](#show-cdrom)
 * [スイッチの一覧を見る](#show-switch)
 
