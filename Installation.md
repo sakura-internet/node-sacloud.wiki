@@ -158,7 +158,8 @@ sudo npm install -g sacloud
 
 **1. Node.js をインストール**
 
-```cd /usr/ports/www/npm
+```bash
+cd /usr/ports/www/npm
 make install clean
 rehash
 ```
