@@ -107,7 +107,9 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/switch.json?{} -> 200 OK (1/
 % sacloud stop server XXXXXXXXXXXX
 ```
 
-### サーバを作る
+## <a name="create"></a> 作成系コマンド
+
+### <a name="create-server"></a> サーバを作る
 
 ```bash
 TBD
