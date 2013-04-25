@@ -9,9 +9,22 @@
 * [ISOイメージの一覧を見る](#show-cdrom)
 * [スイッチの一覧を見る](#show-switch)
 
+[サーバの作成手順](#create-server-tejun)
+* [サーバを作る](#create-server)
+* [ネットワークインターフェイスを作る](#create-interface)
+* [ネットワークインターフェイスを共有セグメントに接続する](#connect-interface)
+* [ディスクを作る](#create-disk)
+* [ディスクをサーバに接続する](#attach-disk)
+* [ディスクにホスト名とパスワードを書き込む](#modify-disk)
+
 [操作系コマンド](#ops)
 * [サーバを起動する](#ops-start-server)
 * [サーバを停止する](#ops-stop-server)
+* [ISOイメージを挿入する](#insert-cdrom)
+
+[スイッチ関連コマンド](#switch)
+* [スイッチを作る](#create-switch)
+* [ルータ＋スイッチを作る](#create-internet)
 
 [TIPS](#tips)
 
@@ -135,21 +148,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/switch.json?{} -> 200 OK (1/
 +--------------+------------------+---------------------+
 ```
 
-## <a name="ops"></a>操作系コマンド
-
-### <a name="ops-start-server"></a>サーバを起動する
-
-```bash
-% sacloud start server サーバのID
-```
-
-### <a name="ops-stop-server"></a>サーバを停止する
-
-```bash
-% sacloud stop server サーバのID
-```
-
-## <a name="create"></a> 作成系コマンド
+## <a name="create-server-tejun"></a> サーバの作成手順
 
 ### <a name="create-server"></a> サーバを作る
 
@@ -218,16 +217,100 @@ PUT https://secure.sakura.ad.jp/cloud/api/cloud/1.0/interface/112500180755/to/sw
 ### <a name="create-disk"></a> ディスクを作る
 
 ```bash
-% sacloud create disk zone 31001 plan 2 size 20 type virtio name test-disk
-POST https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk.json -> 201 Created (1/1) ~9.694sec
-+------------+---------------------+
-| id         | 112500180766        |
-+------------+---------------------+
-| name       | test-disk           |
-+------------+---------------------+
-| created at | 2013-04-25 14:34:14 |
-+------------+---------------------+
+# sacloud copy archive 112500114662 to disk
+GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/archive/112500114662.json?{} -> 200 OK (1/2) ~0.347sec
++--------------+------------------------------------------------------+
+| id           | 112500114662                                         |
++--------------+------------------------------------------------------+
+| name         | CentOS 6.4 64bit (基本セット)                        |
++--------------+------------------------------------------------------+
+| description  | 以下で入力したパスワードはrootユーザに設定されます。 |
+|              | サーバ作成後、rootユーザでログインしてください。     |
++--------------+------------------------------------------------------+
+| availability | available                                            |
++--------------+------------------------------------------------------+
+| progress     | 100%                                                 |
++--------------+------------------------------------------------------+
+| size         | 20480MB                                              |
++--------------+------------------------------------------------------+
+| created at   | 2013-03-14 06:03:19                                  |
++--------------+------------------------------------------------------+
+POST https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk.json -> 202 Accepted (2/2) ~3.312sec
++--------------+-----------------------------------------+
+| id           | 112500180784                            |
++--------------+-----------------------------------------+
+| name         | CentOS 6.4 64bit (基本セット)           |
++--------------+-----------------------------------------+
+| description  | Copy of `CentOS 6.4 64bit (基本セット)` |
++--------------+-----------------------------------------+
+| availability | migrating                               |
++--------------+-----------------------------------------+
+| size         | 20480MB                                 |
++--------------+-----------------------------------------+
+| created at   | 2013-04-25 14:46:50                     |
++--------------+-----------------------------------------+
+
+% sacloud show disk 112500180784
+GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} -> 200 OK (1/1) ~0.404sec
++--------------+-----------------------------------------+
+| id           | 112500180784                            |
++--------------+-----------------------------------------+
+| name         | CentOS 6.4 64bit (基本セット)           |
++--------------+-----------------------------------------+
+| description  | Copy of `CentOS 6.4 64bit (基本セット)` |
++--------------+-----------------------------------------+
+| availability | available                               |
++--------------+-----------------------------------------+
+| progress     | 100%                                    |
++--------------+-----------------------------------------+
+| size         | 20480MB                                 |
++--------------+-----------------------------------------+
+| created at   | 2013-04-25 14:46:50                     |
++--------------+-----------------------------------------+
+
+※ progressが100%になるまで待ちます。
 ```
+
+### <a name="attach-disk"></a> ディスクをサーバに接続する
+
+```bash
+# sacloud attach disk 112500180784 to server 112500180749
+PUT https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784/to/server/112500180749.json -> 200 OK (1/1) ~1.63sec
+{ success: true, is_ok: true }
+```
+
+### <a name="modify-disk"></a> ディスクにホスト名とパスワードを書き込む
+
+```bash
+TBD
+```
+
+## <a name="ops"></a> サーバ操作系コマンド
+
+### <a name="ops-start-server"></a> サーバを起動する
+
+```bash
+% sacloud start server サーバのID
+```
+
+### <a name="ops-stop-server"></a> サーバを停止する
+
+```bash
+% sacloud stop server サーバのID
+```
+
+### <a name="insert-cdrom"></a> ISOイメージを挿入する
+
+```bash
+# sacloud insert cdrom 112500148507 to server 112500180749
+PUT https://secure.sakura.ad.jp/cloud/api/cloud/1.0/server/112500180749/cdrom.json -> 200 OK (1/1) ~0.703sec
+{ success: true,
+  cdrom: [Object],
+  cdromStorage: [Object],
+  is_ok: true }
+```
+
+## <a name="switch"></a> スイッチ関連コマンド
 
 ### <a name="create-switch"></a> スイッチを作る
 
@@ -262,9 +345,6 @@ POST https://secure.sakura.ad.jp/cloud/api/cloud/1.0/internet.json -> 201 Create
 | created at | 2013-04-25 14:39:01 |
 +------------+---------------------+
 ```
-
-
-
 
 ## <a name="tips"></a> TIPS
 
@@ -318,4 +398,6 @@ id      name    created at
     "type": "resources",
     "key": "disks"
   },
+・・省略・・
+```
 
