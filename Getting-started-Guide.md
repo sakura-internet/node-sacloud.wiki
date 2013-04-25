@@ -16,7 +16,7 @@
 * [ネットワークインターフェイスを接続する](#connect-interface)
 * [ディスクを作る](#create-disk)
 * [ディスクをサーバに接続する](#attach-disk)
-* [ディスクにホスト名とパスワードを書き込む](#modify-disk)
+* [ディスクにホスト名とパスワードとIPアドレスを書き込む](#modify-disk)
 
 [操作系コマンド](#ops)
 * [サーバを起動する](#ops-start-server)
@@ -248,9 +248,16 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 
 ### <a name="modify-disk"></a> ディスクにホスト名とパスワードを書き込む
 
+共有セグメントに接続している場合(IPアドレスは自動的に設定されます)
 ```bash
 % sacloud modify disk ディスクのID password パスワード hostname test-server
 ```
+
+スイッチ(もしくはルータ＋スイッチ)に接続している場合(IPアドレスの指定が必要です)
+```bash
+% sacloud modify disk ディスクのID password パスワード hostname test-server ipaddress 192.168.100.100 prefix 24 gateway 192.168.100.254
+```
+
 
 ## <a name="ops"></a> サーバ操作系コマンド
 
