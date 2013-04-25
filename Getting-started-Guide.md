@@ -12,7 +12,7 @@
 [サーバの作成手順](#create-server-tejun)
 * [サーバを作る](#create-server)
 * [ネットワークインターフェイスを作る](#create-interface)
-* [ネットワークインターフェイスを共有セグメントに接続する](#connect-interface)
+* [ネットワークインターフェイスを接続する](#connect-interface)
 * [ディスクを作る](#create-disk)
 * [ディスクをサーバに接続する](#attach-disk)
 * [ディスクにホスト名とパスワードを書き込む](#modify-disk)
@@ -200,7 +200,9 @@ POST https://secure.sakura.ad.jp/cloud/api/cloud/1.0/interface.json -> 201 Creat
 +-------------+---------------------+
 ```
 
-### <a name="connect-interface"></a> ネットワークインターフェイスを共有セグメントに接続する
+### <a name="connect-interface"></a> ネットワークインターフェイスを接続する
+
+共有セグメントに接続する場合は、以下のようにします。
 
 ```bash
 % sacloud connect interface 112500180755 to switch shared
@@ -216,6 +218,21 @@ PUT https://secure.sakura.ad.jp/cloud/api/cloud/1.0/interface/112500180755/to/sw
 +-------------+----------------------------------------+
 | created at  | 2013-04-25 14:28:24                    |
 +-------------+----------------------------------------+
+```
+
+スイッチやルータ＋スイッチに接続する場合は、以下のようにします。
+```bash
+# sacloud connect interface 112500180755 to switch 112500180772
+PUT https://secure.sakura.ad.jp/cloud/api/cloud/1.0/interface/112500180755/to/switch/112500180772.json -> 200 OK (1/1) ~0.638sec
++-------------+--------------------------+
+| id          | 112500180755             |
++-------------+--------------------------+
+| mac address | 9C:A3:BA:27:AF:51        |
++-------------+--------------------------+
+| switch      | 112500180772:test-router |
++-------------+--------------------------+
+| created at  | 2013-04-25 14:28:24      |
++-------------+--------------------------+
 ```
 
 ### <a name="create-disk"></a> ディスクを作る
@@ -275,6 +292,24 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 ※ progressが100%になるまで待ちます。
 ```
 
+空ディスクを作る場合は、以下のようにします。
+
+```bash
+# sacloud create disk zone 31001 plan 4 size 100 type virtio name test-disk2
+POST https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk.json -> 201 Created (1/1) ~2.087sec
++--------------+---------------------+
+| id           | 112500180843        |
++--------------+---------------------+
+| name         | test-disk2          |
++--------------+---------------------+
+| availability | available           |
++--------------+---------------------+
+| size         | 102400MB            |
++--------------+---------------------+
+| created at   | 2013-04-25 15:13:59 |
++--------------+---------------------+
+```
+
 ### <a name="attach-disk"></a> ディスクをサーバに接続する
 
 ```bash
@@ -313,6 +348,13 @@ PUT https://secure.sakura.ad.jp/cloud/api/cloud/1.0/server/112500180749/cdrom.js
   cdromStorage: [Object],
   is_ok: true }
 ```
+
+### <a name="insert-cdrom"></a> ISOイメージを排出する
+
+```bash
+# sacloud eject cdrom from server サーバID
+```
+
 
 ## <a name="switch"></a> スイッチ関連コマンド
 
