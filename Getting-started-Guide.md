@@ -1,11 +1,25 @@
-## インストール＆初期設定
+## 目次
+* [インストール＆初期設定](#install)
+
+* [表示系コマンド](#show)
+** [サーバの一覧を見る](#show-server)
+** [ディスクの一覧を見る](#show-disk)
+** [ISOイメージの一覧を見る](#show-archive)
+** [ISOイメージの一覧を見る](#show-cdrom)
+** [スイッチの一覧を見る](#show-switch)
+
+* [操作系コマンド](#ops)
+** [サーバを起動する](#ops-start-server)
+** [サーバを停止する](#ops-stop-server)
+
+## <a name="install"></a>インストール＆初期設定
 
 こちらを見てください。<br>
 https://github.com/sakura-internet/node-sacloud/blob/dev/README.md
 
-## 主なコマンド例
+## <a name="show"></a>表示系コマンド
 
-### サーバの一覧を見る
+### <a name="show-server"></a>サーバの一覧を見る
 
 ```bash
 % sacloud show server
@@ -19,7 +33,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/server.json?{} -> 200 OK (1/
 +--------------+---------------------+--------+---------------------+
 ```
 
-### ディスクの一覧を見る
+### <a name="show-disk"></a>ディスクの一覧を見る
 
 ```bash
 % sacloud show disk
@@ -33,7 +47,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk.json?{} -> 200 OK (1/1)
 +--------------+---------------------+---------------------+
 ```
 
-### アーカイブの一覧を見る
+### <a name="show-archive"></a>アーカイブの一覧を見る
 
 ```bash
 % sacloud show archive
@@ -47,7 +61,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/archive.json?{} -> 200 OK (1
 +--------------+----------------------------------------------+---------------------+
 ```
 
-### ISOイメージの一覧を見る
+### <a name="show-cdrom"></a>ISOイメージの一覧を見る
 
 ```bash
 % sacloud show cdrom
@@ -61,7 +75,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/cdrom.json?{} -> 200 OK (1/1
 +--------------+------------------------------------------------------+---------------------+
 ```
 
-### スイッチの一覧を見る
+### <a name="show-switch"></a>スイッチの一覧を見る
 
 ```bash
 % sacloud show switch
@@ -79,13 +93,15 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/switch.json?{} -> 200 OK (1/
 +--------------+------------------+---------------------+
 ```
 
-### サーバを起動する
+## <a name="ops"></a>操作系コマンド
+
+### <a name="ops-start-server"></a>サーバを起動する
 
 ```bash
 % sacloud start server XXXXXXXXXXXX
 ```
 
-### サーバを停止する
+### <a name="ops-stop-server"></a>サーバを停止する
 
 ```bash
 % sacloud stop server XXXXXXXXXXXX
