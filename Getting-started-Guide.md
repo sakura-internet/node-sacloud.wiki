@@ -105,13 +105,13 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/switch.json?{} -> 200 OK (1/
 ### <a name="ops-start-server"></a>サーバを起動する
 
 ```bash
-% sacloud start server XXXXXXXXXXXX
+% sacloud start server サーバのID
 ```
 
 ### <a name="ops-stop-server"></a>サーバを停止する
 
 ```bash
-% sacloud stop server XXXXXXXXXXXX
+% sacloud stop server サーバのID
 ```
 
 ## <a name="create"></a> 作成系コマンド
