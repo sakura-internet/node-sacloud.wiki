@@ -77,7 +77,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/server.json?{} -> 200 OK (1/
 % sacloud show server サーバのID
 GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/server/112500180749.json?{} -> 200 OK (1/1) ~0.553sec
 +------------+-------------------------------------------------+
-| id         | 112500180749                                    |
+| id         | XXXXXXXXXXXX                                    |
 +------------+-------------------------------------------------+
 | zone       | 31001:is1a                                      |
 +------------+-------------------------------------------------+
@@ -97,7 +97,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/server/112500180749.json?{} 
 +------------+-------------------------------------------------+
 | disk       |                                                 |
 +------------+-------------------------------------------------+
-| interface  | 112500180755:9C:A3:BA:27:AF:51 -> 133.242.23.94 |
+| interface  | XXXXXXXXXXXX:XX:XX:XX:XX:XX:XX -> XXX.XXX.XX.XX |
 +------------+-------------------------------------------------+
 | created at | 2013-04-25 14:27:38                             |
 +------------+-------------------------------------------------+
@@ -111,19 +111,19 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk.json?{} -> 200 OK (1/1)
 +--------------+---------------------+---------------------+
 | id           | name                | created at          |
 +--------------+---------------------+---------------------+
-| XXXXXXXXXXXX | storage-probe1      | 2012-03-15 01:58:57 |
+| XXXXXXXXXXXX | test-disk1          | 2012-03-15 01:58:57 |
 +--------------+---------------------+---------------------+
-| XXXXXXXXXXXX | storage-probe4      | 2012-07-02 11:28:25 |
+| XXXXXXXXXXXX | test-disk2          | 2012-07-02 11:28:25 |
 +--------------+---------------------+---------------------+
 ```
 
 ### <a name="show-disk-id"></a>ディスクの詳細情報を見る
 
 ```bash
-% sacloud show disk 112500180766
+% sacloud show disk ディスクのID
 GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180766.json?{} -> 200 OK (1/1) ~0.633sec
 +--------------+---------------------+
-| id           | 112500180766        |
+| id           | XXXXXXXXXXXX        |
 +--------------+---------------------+
 | name         | test-disk           |
 +--------------+---------------------+
@@ -171,13 +171,13 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/switch.json?{} -> 200 OK (1/
 +--------------+------------------+---------------------+
 | id           | name             | created at          |
 +--------------+------------------+---------------------+
-| XXXXXXXXXXXX | lb-global        | 2012-10-22 10:13:42 |
+| XXXXXXXXXXXX | switch1          | 2012-10-22 10:13:42 |
 +--------------+------------------+---------------------+
-| XXXXXXXXXXXX | test1            | 2012-11-05 07:36:42 |
+| XXXXXXXXXXXX | switch2          | 2012-11-05 07:36:42 |
 +--------------+------------------+---------------------+
-| XXXXXXXXXXXX | michonet-global  | 2013-03-29 17:17:55 |
+| XXXXXXXXXXXX | switch3          | 2013-03-29 17:17:55 |
 +--------------+------------------+---------------------+
-| XXXXXXXXXXXX | michonet-private | 2013-03-29 17:18:23 |
+| XXXXXXXXXXXX | switch4          | 2013-03-29 17:18:23 |
 +--------------+------------------+---------------------+
 ```
 
@@ -236,13 +236,19 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 
 * 空ディスクを作る場合
 ```bash
-% sacloud create disk zone 31001 plan 4 size 100 type virtio name test-disk2
+% sacloud create disk zone 31001 plan 4 size 100 type virtio name ディスク名
+
+※ planは2がHDD、4がSSDです。
+※ sizeはGiB単位で指定します。SSDの場合は20と100のみ指定可能です。
+※ typeにideを指定すると、IDE接続も可能です。
 ```
 
-### <a name="update-disk"></a> ディスクの名前とコネクションを変更する
+### <a name="update-disk"></a> ディスク名とコネクションを変更する
 
 ```bash
-% sacloud update disk ディスクのID name test-disk-micho connection virtio description setsumeibun
+% sacloud update disk ディスクのID name ディスク名 connection virtio description 説明文
+
+※ connectionにideを指定すると、IDE接続も可能です。
 ```
 
 ### <a name="attach-disk"></a> ディスクをサーバに接続する
@@ -255,14 +261,14 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 
 * 共有セグメントに接続している場合
 ```bash
-% sacloud modify disk ディスクのID password パスワード hostname test-server
+% sacloud modify disk ディスクのID password パスワード hostname ホスト名
 
 ※ IPアドレスは自動的に設定されます
 ```
 
 * スイッチ(もしくはルータ＋スイッチ)に接続している場合
 ```bash
-% sacloud modify disk ディスクのID password パスワード hostname test-server ipaddress 192.168.100.100 prefix 24 gateway 192.168.100.254
+% sacloud modify disk ディスクのID password パスワード hostname ホスト名 ipaddress 192.168.100.100 prefix 24 gateway 192.168.100.254
 
 ※ IPアドレスの指定が必要です
 ```
@@ -331,7 +337,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 ### <a name="create-switch"></a> スイッチを作る
 
 ```bash
-% sacloud create switch zone 31001 name test-switch
+% sacloud create switch zone 31001 name スイッチ名
 ```
 
 ### <a name="delete-switch"></a> スイッチを削除する
@@ -343,7 +349,7 @@ sacloud delete switch スイッチのID
 ### <a name="create-internet"></a> ルータ＋スイッチを作る
 
 ```bash
-% sacloud create internet zone 31001 prefix 27 bandwidth 500 name test-router
+% sacloud create internet zone 31001 prefix 27 bandwidth 500 name 名称
 ```
 
 ### <a name="xx"></a> ルータ＋スイッチを削除する
@@ -362,6 +368,9 @@ TBD
 105:プラン5-HC   111:プラン11-HC  4:プラン4
 106:プラン6-HC   11:プラン11      5:プラン5
 ・・省略・・
+
+% sacloud create disk zone 31001 plan ←タブ
+2:標準プラン  4:SSDプラン
 ```
 
 ### <a name="tips-csv"></a> --csvオプションをつけるとCSV形式で出力します
@@ -369,8 +378,8 @@ TBD
 ```bash
 % sacloud show disk --csv
 id,name,created at
-112400118001,storage-probe1,2012-03-15 01:58:57
-112400318361,storage-probe4,2012-07-02 11:28:25
+XXXXXXXXXXXX,test-disk1,2012-03-15 01:58:57
+XXXXXXXXXXXX,test-disk2,2012-07-02 11:28:25
 ```
 
 ### <a name="tips-tsv"></a> --tsvオプションをつけるとTSV形式で出力します
@@ -378,8 +387,8 @@ id,name,created at
 ```bash
 % sacloud show disk --tsv
 id      name    created at
-112400118001    storage-probe1  2012-03-15 01:58:57
-112400318361    storage-probe4  2012-07-02 11:28:25
+XXXXXXXXXXXX    test-disk1  2012-03-15 01:58:57
+XXXXXXXXXXXX    test-disk2  2012-07-02 11:28:25
 ```
 
 ### <a name="tips-json"></a> --jsonオプションをつけるとJSON形式で出力します
