@@ -182,6 +182,18 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/switch.json?{} -> 200 OK (1/
 +--------------+------------------+---------------------+
 ```
 
+### <a name="show-internet"></a> ルータ＋スイッチの一覧を見る
+
+```bash
+% sacloud show internet
+GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/internet.json?{} -> 200 OK (1/1) ~0.283sec
++--------------+-----------------+-----------+---------------------+
+| id           | name            | subnet id | created at          |
++--------------+-----------------+-----------+---------------------+
+| XXXXXXXXXXXX | test-global     | 9999      | 2013-03-07 05:43:09 |
++--------------+-----------------+-----------+---------------------+
+```
+
 ## <a name="create-server-tejun"></a> サーバの作成手順
 
 ### <a name="create-server"></a> サーバを作る
@@ -356,7 +368,7 @@ sacloud delete switch スイッチのID
 ### <a name="xx"></a> ルータ＋スイッチを削除する
 
 ```bash
-TBD
+% sacloud delete internet ルータ＋スイッチのID
 ```
 
 ## <a name="tips"></a> TIPS
