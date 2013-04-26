@@ -9,6 +9,7 @@
 * [アーカイブの一覧を見る](#show-archive)
 * [ISOイメージの一覧を見る](#show-cdrom)
 * [スイッチの一覧を見る](#show-switch)
+* [ルータ＋スイッチの一覧を見る](#show-internet)
 
 [サーバの作成手順](#create-server-tejun)
 * [サーバを作る](#create-server)
