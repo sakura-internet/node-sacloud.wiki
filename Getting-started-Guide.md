@@ -15,10 +15,11 @@
 * [ネットワークインターフェイスを作る](#create-interface)
 * [ネットワークインターフェイスを接続する](#connect-interface)
 * [ディスクを作る](#create-disk)
+* [ディスク名とコネクションを変更する](#update-disk)
 * [ディスクをサーバに接続する](#attach-disk)
 * [ディスクにホスト名とパスワードとIPアドレスを書き込む](#modify-disk)
 
-[操作系コマンド](#ops)
+[サーバ操作系コマンド](#ops)
 * [サーバを起動する](#ops-start-server)
 * [サーバを停止する](#ops-stop-server)
 * [ISOイメージを挿入する](#insert-cdrom)
@@ -257,7 +258,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 % sacloud attach disk ディスクのID to server サーバのID
 ```
 
-### <a name="modify-disk"></a> ディスクにホスト名とパスワードを書き込む
+### <a name="modify-disk"></a> ディスクにホスト名とパスワードとIPアドレスを書き込む
 
 * 共有セグメントに接続している場合
 ```bash
