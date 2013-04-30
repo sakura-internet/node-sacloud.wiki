@@ -1,6 +1,6 @@
-* [[Getting started Guide]] (CLI)
+* [[Installation]] (module/CLI)
+* [[Configuration]] (module/CLI)
 
-* [[Installation]]
-* [[Configuration]]
+* [[Getting started Guide]] (CLI)
 
 * [[Update]]
