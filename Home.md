@@ -3,4 +3,3 @@
 * [[Update]] (module/CLI)
 
 * [[Getting started Guide]] (CLI)
-* [[Getting started Guide_module]] (module)
