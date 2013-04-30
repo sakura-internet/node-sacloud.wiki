@@ -1,4 +1,4 @@
-* [[Getting started Guide]]
+* [[Getting started Guide]] (CLI)
 
 * [[Installation]]
 * [[Configuration]]
