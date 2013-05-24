@@ -40,7 +40,7 @@
 [アーカイブ関連コマンド](#archive)
 * [アーカイブの一覧を見る](#archive-list)
 * [アーカイブの情報を見る](#archive-show)
-* [アーカイブのアップロード領域を作る](#archive-create)
+* [アーカイブのFTPアップロード領域を作る](#archive-create)
 * [FTPを完了し利用可能な状態にする](#archive-ftp-close)
 * [FTP転送を再オープンする](#archive-ftp-open)
 * [アーカイブを削除する](#archive-delete)
@@ -48,7 +48,7 @@
 [ISOイメージ関連コマンド](#cdrom)
 * [ISOイメージの一覧を見る](#cdrom-list)
 * [ISOイメージの情報を見る](#cdrom-show)
-* [ISOイメージのアップロード領域を作る](#cdrom-create)
+* [ISOイメージのFTPアップロード領域を作る](#cdrom-create)
 * [FTPを完了し利用可能な状態にする](#cdrom-ftp-close)
 * [FTP転送を再オープンする](#cdrom-ftp-open)
 * [ISOイメージを削除する](#cdrom-delete)
@@ -392,7 +392,7 @@ sacloud delete switch スイッチのID
 +--------------+---------------------+
 ```
 
-### <a name="archive-create"></a>アーカイブのアップロード領域を作る
+### <a name="archive-create"></a>アーカイブのFTPアップロード領域を作る
 
 サイズは20(GB)か100(GB)を選択可能です。
 
@@ -482,7 +482,7 @@ sacloud delete switch スイッチのID
 +--------------+---------------------+
 ```
 
-### <a name="cdrom-create"></a>ISOイメージのアップロード領域を作る
+### <a name="cdrom-create"></a>ISOイメージのFTPアップロード領域を作る
 
 サイズは5(GB)か10(GB)を選択可能です。
 
