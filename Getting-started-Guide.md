@@ -39,6 +39,24 @@
 * [ルータ＋スイッチを作る](#create-internet)
 * [ルータ＋スイッチを削除する](#xx)
 
+[アーカイブ関連コマンド](#archive)
+* [アーカイブのアップロード領域を作る](#archive-create)
+* [FTPを完了し利用可能な状態にする](#archive-ftp-close)
+* [アーカイブの情報を見る](#archive-show)
+* [FTP転送を再オープンする](#archive-ftp-open)
+* [アーカイブを削除する](#archive-delete)
+
+[ISOイメージ関連コマンド](#cdrom)
+* [ISOイメージのアップロード領域を作る](#cdrom-create)
+* [FTPを完了し利用可能な状態にする](#cdrom-ftp-close)
+* [ISOイメージの情報を見る](#cdrom-show)
+* [FTP転送を再オープンする](#cdrom-ftp-open)
+* [ISOイメージを削除する](#cdrom-delete)
+
+[SSH公開鍵関連コマンド](#sshkey)
+* [SSH公開鍵を登録する](#sshkey-create)
+* [SSH公開鍵を削除する](#sshkey-delete)
+
 [TIPS](#tips)
 * [コマンドの途中でタブキーを押すと補完できます](#tips-tab)
 * [--csvオプションをつけるとCSV形式で出力します](#tips-csv)
@@ -370,6 +388,174 @@ sacloud delete switch スイッチのID
 
 ```bash
 % sacloud delete internet ルータ＋スイッチのID
+```
+
+## <a name="archive"></a>アーカイブ関連コマンド
+
+### <a name="archive-create"></a>アーカイブのアップロード領域を作る
+
+サイズは20(GB)か100(GB)を選択可能です。
+
+```bash
+% sacloud create archive zone 31001 size 20 name archive-test
++---------------+---------------------------+
+| id            | XXXXXXXXXXXX              |
++---------------+---------------------------+
+| name          | archive-test              |
++---------------+---------------------------+
+| availability  | uploading                 |
++---------------+---------------------------+
+| size          | 20480MB                   |
++---------------+---------------------------+
+| created at    | 2013-05-24 15:12:00       |
++---------------+---------------------------+
+| ftp:hostName  | sac-is1a-ssl.sakura.ad.jp |
++---------------+---------------------------+
+| ftp:ipAddress | 133.242.31.244            |
++---------------+---------------------------+
+| ftp:user      | XXXXXXXXXXXXXXXXXXX       |
++---------------+---------------------------+
+| ftp:password  | XXXXXXXXXXXXXXXX          |
++---------------+---------------------------+
+```
+
+ここで表示されるユーザ名、パスワードにてFTPログインし、アーカイブをアップロードしてください。
+
+### <a name="archive-ftp-close"></a>FTPを完了し利用可能な状態にする
+
+```bash
+% sacloud ftp-close archive アーカイブのID
+```
+
+### <a name="archive-show"></a>アーカイブの情報を見る
+
+```bash
+% sacloud show archive アーカイブのID
++--------------+---------------------+
+| id           | XXXXXXXXXXXX        |
++--------------+---------------------+
+| name         | archive-test        |
++--------------+---------------------+
+| availability | uploading           |
++--------------+---------------------+
+| size         | 20480MB             |
++--------------+---------------------+
+| created at   | 2013-05-24 15:12:00 |
++--------------+---------------------+
+```
+
+### <a name="archive-ftp-open"></a>FTP転送を再オープンする
+
+```bash
+% sacloud ftp-open archive アーカイブのID
++---------------+---------------------------+
+| ipaddress     | 133.242.31.244            |
++---------------+---------------------------+
+| ftp:hostName  | sac-is1a-ssl.sakura.ad.jp |
++---------------+---------------------------+
+| ftp:ipAddress | 133.242.31.244            |
++---------------+---------------------------+
+| ftp:user      | XXXXXXXXXXXXXXXXXXX       |
++---------------+---------------------------+
+| ftp:password  | XXXXXXXXXXXXXXXX          |
++---------------+---------------------------+
+```
+
+### <a name="archive-delete"></a>アーカイブを削除する
+
+```bash
+% sacloud delete archive アーカイブのID
+```
+
+## <a name="cdrom"></a>ISOイメージ関連コマンド
+
+### <a name="cdrom-create"></a>ISOイメージのアップロード領域を作る
+
+サイズは5(GB)か10(GB)を選択可能です。
+
+```bash
+% sacloud create cdrom zone 31001 size 5 name cdrom-test
++---------------+---------------------------+
+| id            | XXXXXXXXXXXX              |
++---------------+---------------------------+
+| name          | cdrom-test                |
++---------------+---------------------------+
+| availability  | uploading                 |
++---------------+---------------------------+
+| size          | 5120MB                    |
++---------------+---------------------------+
+| created at    | 2013-05-24 15:19:03       |
++---------------+---------------------------+
+| ftp:hostName  | sac-is1a-ssl.sakura.ad.jp |
++---------------+---------------------------+
+| ftp:ipAddress | 133.242.31.244            |
++---------------+---------------------------+
+| ftp:user      | XXXXXXXXXXXXXXXXX         |
++---------------+---------------------------+
+| ftp:password  | XXXXXXXXXXXXXXXX          |
++---------------+---------------------------+
+```
+
+ここで表示されるユーザ名、パスワードにてFTPログインし、ISOイメージをアップロードしてください。
+
+### <a name="cdrom-ftp-close"></a>FTPを完了し利用可能な状態にする
+
+```bash
+% sacloud ftp-close cdrom ISOイメージのID
+```
+
+### <a name="cdrom-show"></a>ISOイメージの情報を見る
+
+```bash
+% sacloud show cdrom ISOイメージのID
++--------------+---------------------+
+| id           | XXXXXXXXXXXX        |
++--------------+---------------------+
+| name         | cdrom-test          |
++--------------+---------------------+
+| availability | available           |
++--------------+---------------------+
+| size         | 5120MB              |
++--------------+---------------------+
+| created at   | 2013-05-24 15:19:03 |
++--------------+---------------------+
+```
+
+### <a name="cdrom-ftp-open"></a>FTP転送を再オープンする
+
+```bash
+% sacloud ftp-open cdrom ISOイメージのID
++---------------+---------------------------+
+| ipaddress     | 133.242.31.244            |
++---------------+---------------------------+
+| ftp:hostName  | sac-is1a-ssl.sakura.ad.jp |
++---------------+---------------------------+
+| ftp:ipAddress | 133.242.31.244            |
++---------------+---------------------------+
+| ftp:user      | XXXXXXXXXXXXXXXXX         |
++---------------+---------------------------+
+| ftp:password  | XXXXXXXXXXXXXXXX          |
++---------------+---------------------------+
+```
+
+### <a name="cdrom-delete"></a>ISOイメージを削除する
+
+```bash
+% sacloud delete cdrom 112500219061
+```
+
+## <a name="sshkey"></a>SSH公開鍵関連コマンド
+
+### <a name="sshkey-create"></a>SSH公開鍵を登録する
+
+```bash
+% sacloud create sshkey publickey "`cat .ssh/id_dsa.pub`" name user@hostname
+```
+
+### <a name="sshkey-delete"></a>SSH公開鍵を削除する
+
+```bash
+% sacloud delete sshkey SSH公開鍵のID
 ```
 
 ## <a name="tips"></a> TIPS
