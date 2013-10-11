@@ -21,6 +21,7 @@
 * [サーバを停止する](#ops-stop-server)
 * [ISOイメージを挿入する](#insert-cdrom)
 * [ISOイメージを排出する](#eject-cdrom)
+* [タグを設定する](#set-tags)
 
 [サーバの削除手順](#delete-server-tejun)
 * [ネットワークインターフェイスを切断する](#disconnect-interface)
@@ -288,6 +289,12 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 
 ```bash
 % sacloud eject cdrom from server サーバID
+```
+
+### <a name="set-tags"></a> タグを設定する
+
+```bash
+% sacloud update server サーバID tags タグ名
 ```
 
 ## <a name="delete-server-tejun"></a> サーバの削除手順
