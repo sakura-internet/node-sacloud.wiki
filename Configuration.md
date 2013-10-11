@@ -1,7 +1,5 @@
 ## CLI
 
-### トークンの設定
-
 **次のコマンドでトークンを設定できます:**
 ```bash
 sacloud config --accessToken=**** --accessTokenSecret=********
