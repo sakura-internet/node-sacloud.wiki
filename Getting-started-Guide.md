@@ -122,11 +122,11 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/server/112500180749.json?{} 
 +------------+-------------------------------------------------+
 | tags       |                                                 |
 +------------+-------------------------------------------------+
-| plan       | 1:プラン1                                       |
+| plan       | 1001:プラン/1Core-1GB                           |
 +------------+-------------------------------------------------+
 | cpu        | 1                                               |
 +------------+-------------------------------------------------+
-| memory     | 2048MB                                          |
+| memory     | 1024MB                                          |
 +------------+-------------------------------------------------+
 | status     | down                                            |
 +------------+-------------------------------------------------+
@@ -177,7 +177,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180766.json?{} ->
 ### <a name="create-server"></a> サーバを作る
 
 ```bash
-% sacloud create server zone 31001 plan 1 name test-server
+% sacloud create server zone 31001 plan 1001 name test-server
 
 ※ 第2ゾーンの場合は 31002 を指定します。
 ```
@@ -592,9 +592,9 @@ sacloud delete switch スイッチのID
 
 ```bash
 % sacloud create server zone 31001 plan ←タブ
-104:プラン4-HC   110:プラン10-HC  3:プラン3
-105:プラン5-HC   111:プラン11-HC  4:プラン4
-106:プラン6-HC   11:プラン11      5:プラン5
+1001:プラン/1Core-1GB       32010:プラン/10Core-32GB
+12003:プラン/3Core-12GB     4001:プラン/1Core-4GB
+12004:プラン/4Core-12GB     4002:プラン/2Core-4GB
 ・・省略・・
 
 % sacloud create disk zone 31001 plan ←タブ
