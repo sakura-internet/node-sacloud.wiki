@@ -272,6 +272,8 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 
 ```bash
 % sacloud copy disk コピー元ディスクのID to disk コピー先ディスクのID
+
+※ コピー先のディスクはあらかじめ作成しておく必要があります
 ```
 
 ## <a name="ops"></a> サーバ操作系コマンド
