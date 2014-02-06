@@ -15,6 +15,7 @@
 * [ディスク名とコネクションを変更する](#update-disk)
 * [ディスクをサーバに接続する](#attach-disk)
 * [ディスクにホスト名とパスワードとIPアドレスを書き込む](#modify-disk)
+* [ディスクのデータを別のディスクにコピーする](#copy-disk)
 
 [サーバ操作系コマンド](#ops)
 * [サーバを起動する](#ops-start-server)
@@ -267,6 +268,11 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 ※ IPアドレスの指定が必要です
 ```
 
+### <a name="copy-disk"></a> ディスクのデータを別のディスクにコピーする
+
+```bash
+% sacloud copy disk コピー元ディスクのID to disk コピー先ディスクのID
+```
 
 ## <a name="ops"></a> サーバ操作系コマンド
 
