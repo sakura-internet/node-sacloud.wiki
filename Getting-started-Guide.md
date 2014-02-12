@@ -234,7 +234,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 
 ※ 第2ゾーンの場合は 31002 を指定します。
 ※ planは2がHDD、4がSSDです。
-※ sizeはGiB単位で指定します。SSDの場合は20と100のみ指定可能です。
+※ sizeはGiB単位で指定します。ただし1TB＝1024、2TB＝2048、4TB＝4096となります。SSDの場合は20と100のみ指定可能です。
 ※ typeにideを指定すると、IDE接続も可能です。
 ```
 
