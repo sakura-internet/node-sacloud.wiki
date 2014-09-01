@@ -14,7 +14,7 @@
 * [ディスクを作る](#create-disk)
 * [ディスク名とコネクションを変更する](#update-disk)
 * [ディスクをサーバに接続する](#attach-disk)
-* [ディスクにホスト名とパスワードとIPアドレスを書き込む](#modify-disk)
+* [ディスクにホスト名、パスワード、IPアドレス、SSHキーを書き込む](#modify-disk)
 * [ディスクのデータを別のディスクにコピーする](#copy-disk)
 
 [サーバ操作系コマンド](#ops)
@@ -256,16 +256,18 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 
 * 共有セグメントに接続している場合
 ```bash
-% sacloud modify disk ディスクのID password パスワード hostname ホスト名
+% sacloud modify disk ディスクのID password パスワード hostname ホスト名 publickey "`cat ~/.ssh/id_dsa.pub`"
 
 ※ IPアドレスは自動的に設定されます
+※ SSHキーのID指定には現在対応していません
 ```
 
 * スイッチ(もしくはルータ＋スイッチ)に接続している場合
 ```bash
-% sacloud modify disk ディスクのID password パスワード hostname ホスト名 ipaddress 192.168.100.100 prefix 24 gateway 192.168.100.254
+% sacloud modify disk ディスクのID password パスワード hostname ホスト名 publickey "`cat ~/.ssh/id_dsa.pub`" ipaddress 192.168.100.100 prefix 24 gateway 192.168.100.254
 
 ※ IPアドレスの指定が必要です
+※ SSHキーのID指定には現在対応していません
 ```
 
 ### <a name="copy-disk"></a> ディスクのデータを別のディスクにコピーする
