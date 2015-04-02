@@ -206,9 +206,21 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180766.json?{} ->
 
 ### <a name="create-disk"></a> ディスクを作る
 
-* アーカイブからディスクを作成する場合
+* 空ディスクを作成する
 ```bash
-% sacloud copy archive アーカイブのID to disk
+% sacloud create disk zone 31001 plan 4 size 100 type virtio name ディスク名
+
+※ 第2ゾーンの場合は 31002 を指定します。
+※ planは標準プランが2、SSDプランが4です。
+※ sizeはGiB単位で指定します。1TB＝1024、2TB＝2048、4TB＝4096となります。SSDの場合は20,100,250,500のみ指定可能です。
+※ typeにideを指定すると、IDE接続も可能です。
+```
+
+* アーカイブからディスクにコピーする
+```bash
+% sacloud copy archive アーカイブのID to disk ディスクのID
+
+※ アーカイブのIDは、 sacloud show archive で確認できます。
 
 % sacloud show disk ディスクのID
 GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} -> 200 OK (1/1) ~0.404sec
@@ -229,16 +241,6 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 +--------------+-----------------------------------------+
 
 ※ progressが100%になるまで待ちます。
-```
-
-* 空ディスクを作る場合
-```bash
-% sacloud create disk zone 31001 plan 4 size 100 type virtio name ディスク名
-
-※ 第2ゾーンの場合は 31002 を指定します。
-※ planは2がHDD、4がSSDです。
-※ sizeはGiB単位で指定します。1TB＝1024、2TB＝2048、4TB＝4096となります。SSDの場合は20と100のみ指定可能です。
-※ typeにideを指定すると、IDE接続も可能です。
 ```
 
 ### <a name="update-disk"></a> ディスク名とコネクションを変更する
