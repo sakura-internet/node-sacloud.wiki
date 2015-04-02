@@ -183,7 +183,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180766.json?{} ->
 ```bash
 % sacloud create server zone 31001 plan 1001 name test-server
 
-※ 第2ゾーンの場合は 31002 を指定します。
+※ 第2ゾーンの場合は 31002 を指定します。sacloud show zone で確認できます。
 ```
 
 ### <a name="create-interface"></a> ネットワークインターフェイスを作る
