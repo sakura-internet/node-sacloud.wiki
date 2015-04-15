@@ -74,19 +74,16 @@ https://github.com/sakura-internet/node-sacloud/wiki/Installation
 
 ### 設定
 
-**次のコマンドでAPIルートを設定できます:**
+**次のコマンドでAPIルートを設定します:**
 ```bash
-! 石狩第1ゾーンにアクセスする場合
+! 石狩第1ゾーンにアクセスする場合の例
 sacloud config --apiRoot="https://secure.sakura.ad.jp/cloud/zone/is1a/api/cloud/1.1/"
-
-! 石狩第2ゾーンにアクセスする場合
-sacloud config --apiRoot="https://secure.sakura.ad.jp/cloud/zone/is1b/api/cloud/1.1/"
-
-! Sandboxゾーンにアクセスする場合
-sacloud config --apiRoot="https://secure.sakura.ad.jp/cloud/zone/tk1v/api/cloud/1.1/"
 ```
 
-**次のコマンドでトークンを設定できます:**
+他のゾーンのAPIルートについては、以下をご覧ください。
+http://developer.sakura.ad.jp/cloud/api/1.1/
+
+**次のコマンドでトークンを設定します:**
 ```bash
 sacloud config --accessToken=**** --accessTokenSecret=********
 ```
