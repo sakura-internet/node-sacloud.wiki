@@ -180,7 +180,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180766.json?{} ->
 ```bash
 % sacloud create server zone 31001 plan 1001 name test-server
 
-※ 第2ゾーンの場合は 31002 を指定します。sacloud show zone で確認できます。
+※ 石狩第2ゾーンの場合は 31002 を指定します。sacloud show zone で確認できます。
 ```
 
 ### <a name="create-interface"></a> ネットワークインターフェイスを作る
@@ -207,7 +207,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180766.json?{} ->
 ```bash
 % sacloud create disk zone 31001 plan 4 size 100 type virtio name ディスク名
 
-※ 第2ゾーンの場合は 31002 を指定します。
+※ 石狩第2ゾーンの場合は 31002 を指定します。sacloud show zone で確認できます。
 ※ planは標準プランが2、SSDプランが4です。
 ※ sizeはGiB単位で指定します。1TB＝1024、2TB＝2048、4TB＝4096となります。SSDの場合は20,100,250,500のみ指定可能です。
 ※ typeにideを指定すると、IDE接続も可能です。
@@ -368,7 +368,7 @@ GET https://secure.sakura.ad.jp/cloud/api/cloud/1.0/disk/112500180784.json?{} ->
 ```bash
 % sacloud create switch zone 31001 name スイッチ名
 
-※ 第2ゾーンの場合は 31002 を指定します。
+※ 石狩第2ゾーンの場合は 31002 を指定します。sacloud show zone で確認できます。
 ```
 
 ### <a name="delete-switch"></a> スイッチを削除する
@@ -393,7 +393,7 @@ sacloud delete switch スイッチのID
 ```bash
 % sacloud create internet zone 31001 prefix 27 bandwidth 500 name 名称
 
-※ 第2ゾーンの場合は 31002 を指定します。
+※ 石狩第2ゾーンの場合は 31002 を指定します。sacloud show zone で確認できます。
 ```
 
 ### <a name="delete-internet"></a> ルータ＋スイッチを削除する
@@ -436,8 +436,8 @@ sacloud delete switch スイッチのID
 
 ### <a name="archive-create"></a>アーカイブのFTPアップロード領域を作る
 
-サイズは20(GB)か100(GB)を選択可能です。
-第2ゾーンの場合は 31002 を指定します。
+サイズは20(GB)か100(GB)を選択可能です。<br>
+※ 石狩第2ゾーンの場合は 31002 を指定します。sacloud show zone で確認できます。
 
 ```bash
 % sacloud create archive zone 31001 size 20 name archive-test
@@ -527,8 +527,8 @@ sacloud delete switch スイッチのID
 
 ### <a name="cdrom-create"></a>ISOイメージのFTPアップロード領域を作る
 
-サイズは5(GB)か10(GB)を選択可能です。
-第2ゾーンの場合は 31002 を指定します。
+サイズは5(GB)か10(GB)を選択可能です。<br>
+※ 石狩第2ゾーンの場合は 31002 を指定します。sacloud show zone で確認できます。
 
 ```bash
 % sacloud create cdrom zone 31001 size 5 name cdrom-test
