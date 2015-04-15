@@ -69,7 +69,7 @@
 
 ### インストール
 
-こちらを見てください。<br>
+こちらをご覧ください。<br>
 https://github.com/sakura-internet/node-sacloud/wiki/Installation
 
 ### 設定
@@ -80,7 +80,7 @@ https://github.com/sakura-internet/node-sacloud/wiki/Installation
 sacloud config --apiRoot="https://secure.sakura.ad.jp/cloud/zone/is1a/api/cloud/1.1/"
 ```
 
-他のゾーンのAPIルートについては、以下をご覧ください。
+他のゾーンのAPIルートは、こちらをご覧ください。<br>
 http://developer.sakura.ad.jp/cloud/api/1.1/
 
 **次のコマンドでトークンを設定します:**
